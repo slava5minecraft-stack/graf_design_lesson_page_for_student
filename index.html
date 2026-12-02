@@ -165,7 +165,7 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
 .chip:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ink);}
 .chip .sw{width:16px;height:16px;border-radius:5px;border:2px solid var(--ink);}
 .chip.on{background:var(--ink);color:var(--paper);}
-/* три кнопки-перехода: Правила = ссылка на index_01.html; Уроки/Файлы = скоро */
+/* кнопки-переходы: Правила ведёт на страницу правил выбранной программы; Уроки/Файлы = скоро */
 .prog-nav{margin-top:16px;position:relative;z-index:3;}
 a.chip{text-decoration:none;color:var(--ink);}
 .chip.soon{opacity:.8;}
@@ -281,7 +281,7 @@ footer{background:var(--ink);color:var(--paper);padding:60px 0 40px}
         <p class="prog-note">Каждая программа говорит на своём языке движения: растр рассыпается в пиксели, вектор скользит по кривой, макет встаёт по сетке, 3D набирает объём. Нажми на программу — Роби поймает её иконку.</p>
         <div class="chips" id="chips" role="tablist" aria-label="Программы"></div>
         <div class="chips prog-nav" aria-label="Разделы пособия">
-          <a class="chip" href="index_01.html"><span class="sw" style="background:var(--info)"></span>Правила</a>
+          <a class="chip" id="rulesLink" href="index_01.html"><span class="sw" style="background:var(--info)"></span><span id="rulesLabel">Правила · Ps</span><span class="soon-pill" id="rulesSoon" hidden>СКОРО</span></a>
           <button type="button" class="chip soon" data-soon="Уроки"><span class="sw" style="background:var(--accent)"></span>Уроки<span class="soon-pill">СКОРО</span></button>
           <button type="button" class="chip soon" data-soon="Файлы"><span class="sw" style="background:var(--ok)"></span>Файлы<span class="soon-pill">СКОРО</span></button>
         </div>
@@ -319,6 +319,9 @@ const PROG={
  bl:{mono:'Bl',name:'Blender',color:'#FFB43A'}
 };
 const ORDER=['ps','ai','id','bl'];
+/* страницы правил по программам: Ps = index_01, Ai = index_02; остальные пока не свёрстаны */
+const RULES={ps:'index_01.html', ai:'index_02.html'};
+let current='ps';
 
 const robiImg=$('#robiImg'), robiMissing=$('#robiMissing');
 function robiFallback(){ robiImg.hidden=true; robiMissing.hidden=false; }
@@ -348,20 +351,31 @@ $('#tickerIn').innerHTML='<span>'+tickTxt+'</span><span>'+tickTxt+'</span>';
 const VIDEO={ps:'фотошоп_бросок.webm',ai:'иллюстратор_бросок.webm',id:'индизайн_бросок.webm',bl:'блендер_бросок.webm'};
 const progVideo=$('#progVideo');
 const chips=$('#chips');
+const rulesLink=$('#rulesLink'), rulesLabel=$('#rulesLabel'), rulesSoon=$('#rulesSoon');
 ORDER.forEach(p=>{ const P=PROG[p]; const b=document.createElement('button'); b.className='chip'; b.setAttribute('role','tab'); b.dataset.p=p;
   b.innerHTML='<span class="sw" style="background:'+P.color+'"></span>'+P.mono+' · '+P.name;
   b.addEventListener('click',()=>selectProgram(p)); b.addEventListener('mouseenter',()=>sfx.hover()); chips.appendChild(b); });
 function selectProgram(p){
+  current=p;
   $$('#chips .chip').forEach(c=>{ const on=c.dataset.p===p; c.classList.toggle('on',on); c.setAttribute('aria-selected',on); });
   if(progVideo){ progVideo.src=VIDEO[p]; progVideo.play().catch(()=>{}); }
+  /* кнопка «Правила» ведёт на страницу правил выбранной программы */
+  const target=RULES[p];
+  rulesLabel.textContent='Правила · '+PROG[p].mono;
+  if(target){ rulesLink.href=target; rulesLink.classList.remove('soon'); rulesSoon.hidden=true; }
+  else { rulesLink.href='#'; rulesLink.classList.add('soon'); rulesSoon.hidden=false; }
 }
 selectProgram('ps');
 
-/* три кнопки: Правила ведёт на index_01.html; Уроки/Файлы пока «скоро» */
-$$('.prog-nav a.chip').forEach(a=>a.addEventListener('mouseenter',()=>sfx.hover()));
+/* клик по «Правила»: если страницы ещё нет — живой отклик вместо перехода */
+rulesLink.addEventListener('mouseenter',()=>sfx.hover());
+rulesLink.addEventListener('click',e=>{
+  if(rulesLink.classList.contains('soon')){ e.preventDefault(); sfx.soon(); toast('Правила для '+PROG[current].name+' скоро — сейчас доступны Photoshop и Illustrator'); }
+  else sfx.click();
+});
 $$('.prog-nav .chip.soon').forEach(b=>{
   b.addEventListener('mouseenter',()=>sfx.hover());
-  b.addEventListener('click',()=>{ sfx.soon(); toast('Раздел «'+b.dataset.soon+'» скоро — начни с правил Photoshop'); });
+  b.addEventListener('click',()=>{ sfx.soon(); toast('Раздел «'+b.dataset.soon+'» скоро — начни с правил'); });
 });
 
 const spy=new IntersectionObserver(es=>{ es.forEach(en=>{ if(en.isIntersecting){ $$('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.spy===en.target.id)); } }); },{rootMargin:'-40% 0px -55% 0px'});

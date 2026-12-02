@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Правила Illustrator — ГРАФ ДИЗАЙН</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Golos+Text:wght@400;500;600;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EAE8DB; --paper2:#DFDCCB; --card:#F2F0E4;
+  --ink:#141B38; --ink2:#2A3152;
+  --accent:#F4693B;
+  --ai:#FF9840; --ai-d:#E0761C; --ai-l:#FFBE85; --ai-xl:#FFD9B4;
+  --ps:#7D8CF0; --id:#E56BF0; --bl:#FFB43A;
+  --ok:#3FA66B; --warn:#E8A13C; --bad:#E0503C; --info:#4D5CD6;
+  --gold:#E3C05A;
+  --nav-h:64px;
+  --disp:'Unbounded',system-ui,sans-serif;
+  --body:'Golos Text',system-ui,sans-serif;
+  --mono:'PT Mono',ui-monospace,monospace;
+}
+html{color-scheme: light only;}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--ai-d);color:#fff}
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--ai-d);border:3px solid var(--paper2);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+*{scrollbar-width:thin;scrollbar-color:var(--ai-d) var(--paper2)}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;letter-spacing:-.01em}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+.nav-in{max-width:1280px;margin:0 auto;height:100%;padding:0 28px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--disp);font-weight:900;font-size:16px;white-space:nowrap}
+.logo svg{width:36px;height:32px;flex:none}
+.nav-back{margin-left:auto;font-family:var(--mono);font-size:14px;font-weight:700;background:var(--ai-d);color:#fff;border:2px solid var(--ink);border-radius:10px;padding:9px 16px;box-shadow:0 3px 0 var(--ink);transition:.15s;text-decoration:none;white-space:nowrap}
+.nav-back:hover{transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+.nav-back:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ink)}
+#sndBtn{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:13px;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;color:var(--ink);transition:.15s;white-space:nowrap}
+#sndBtn:hover{background:var(--gold)}
+#sndBtn .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);border:1.5px solid var(--ink);flex:none}
+#sndBtn[aria-pressed="false"] .dot{background:var(--bad)}
+@media(max-width:640px){.nav-in{padding:0 14px;gap:10px}.logo{font-size:14px}.logo svg{width:30px;height:26px}#sndLabel{display:none}.nav-back{padding:8px 11px;font-size:12px}}
+
+/* INTRO: видео-подложка на 100%, текст поверх слева */
+#intro{padding:calc(var(--nav-h) + 40px) 0 48px;position:relative;overflow:hidden;min-height:660px;display:flex;align-items:center;
+  background:linear-gradient(160deg,var(--paper) 40%,#F4E3D0 100%)}
+#intro::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
+  background:radial-gradient(46% 60% at 88% 20%,var(--ai-xl) 0%,transparent 70%),
+             radial-gradient(40% 50% at 8% 92%,#C6CDF9 0%,transparent 70%)}
+#intro .wrap{position:relative;width:100%;}
+.intro-video{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.intro-video video{
+  position:absolute;left:0;top:50%;
+  transform:translateY(-50%) translate(var(--x,0px),var(--y,0px));
+  width:100%;height:auto;max-width:none;display:block;
+  filter:drop-shadow(0 20px 22px rgba(20,27,56,.2));
+}
+.video-fallback{font-family:var(--mono);font-size:14px;border:2.5px dashed var(--ink);border-radius:18px;padding:28px 22px;text-align:center;color:var(--ink2);max-width:420px;margin:0 auto;}
+.ps-intro{position:relative;z-index:2;max-width:50%;}
+.k{font-family:var(--mono);font-size:14px;letter-spacing:.26em;color:var(--ai-d);display:block;margin-bottom:16px}
+.ps-intro h1{font-size:clamp(34px,5vw,66px);font-weight:900;text-transform:uppercase}
+.ps-intro h1 em{font-style:normal;color:var(--ai-d)}
+.lede{margin-top:20px;font-size:19px;color:var(--ink2);max-width:58ch}
+.lede b{color:var(--ink)}
+.intro-stats{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.stat{font-family:var(--mono);font-size:14px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:8px 15px;background:var(--card);color:var(--ink)}
+.stat.s-rule{background:var(--ai)}
+.stat.s-key{background:var(--gold)}
+.stat.s-perf{background:var(--info);color:#fff}
+.intro-note{margin-top:18px;font-family:var(--mono);font-size:14px;color:var(--ink2);max-width:56ch}
+@media(max-width:900px){
+  #intro{min-height:0;display:block;}
+  .ps-intro{max-width:100%;}
+  .intro-video{position:relative;inset:auto;margin-top:26px;}
+  .intro-video video{position:static;transform:none;width:100%;}
+}
+
+/* ACCORDIONS */
+#blocks{padding:56px 0 88px}
+.acc{border:2px solid var(--ink);border-radius:18px;background:var(--card);overflow:hidden;margin-bottom:20px;box-shadow:0 4px 0 var(--ink)}
+.acc-head{width:100%;display:flex;align-items:center;gap:20px;padding:24px 26px;background:transparent;border:none;text-align:left;transition:.15s}
+.acc-head:hover{background:color-mix(in srgb,var(--ai) 16%,transparent)}
+.acc-num{font-family:var(--disp);font-weight:900;font-size:24px;color:var(--ink);flex:none;width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:12px;background:var(--ai)}
+.acc-t{flex:1;min-width:0}
+.acc-t h2{font-size:clamp(21px,2.7vw,33px);text-transform:uppercase}
+.acc-t p{font-family:var(--mono);font-size:14px;color:var(--ink2);margin-top:5px}
+.acc-count{font-family:var(--mono);font-size:14px;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:6px 13px;background:var(--gold);flex:none}
+.acc-chev{flex:none;width:38px;height:38px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);display:flex;align-items:center;justify-content:center;transition:transform .35s ease}
+.acc.open .acc-chev{transform:rotate(180deg);background:var(--ai)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.acc.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-body{padding:8px 26px 30px;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+/* rules */
+.rule-group{font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--ai-d);margin:22px 0 6px;display:flex;align-items:center;gap:12px}
+.rule-group.perf{color:var(--info)}
+.rule-group::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--ink) 18%,transparent);border-radius:2px}
+.rule{display:flex;gap:18px;padding:18px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 25%,transparent)}
+.rule:last-child{border-bottom:none}
+.rule.perf{background:color-mix(in srgb,var(--info) 8%,transparent);border-radius:12px;padding:18px 14px;border-bottom:none;margin-bottom:6px}
+.rule-n{font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;background:var(--ai-d);border:2px solid var(--ink);border-radius:9px;width:38px;height:38px;flex:none;display:flex;align-items:center;justify-content:center}
+.rule.perf .rule-n{background:var(--info)}
+.rule h3{font-size:19px;text-transform:none;margin-bottom:5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rule p{font-size:17px;color:var(--ink2)}
+.rule p b{color:var(--ink)}
+.rule-badge{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.12em;border:2px solid var(--ink);border-radius:999px;padding:3px 9px;background:var(--info);color:#fff}
+/* hotkeys */
+.hk-tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:18px 0}
+#hkSearch{flex:1;min-width:240px;font-family:var(--mono);font-size:15px;border:2px solid var(--ink);border-radius:10px;padding:12px 16px;background:var(--paper);color:var(--ink);outline:none;box-shadow:0 3px 0 var(--ink)}
+#hkSearch:focus{background:#fff}
+#hkCount{font-family:var(--mono);font-size:14px;color:var(--ink2)}
+.copybtn{font-family:var(--mono);font-size:13px;font-weight:700;border:2px solid var(--ink);background:var(--gold);border-radius:8px;padding:9px 14px;box-shadow:0 2px 0 var(--ink);transition:.12s}
+.copybtn:hover{transform:translateY(-1px)}
+.copybtn:active{transform:translateY(1px);box-shadow:none}
+.hk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 26px}
+.hk{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.hk.hide{display:none}
+.key{font-family:var(--mono);font-size:14px;font-weight:700;border:2px solid var(--ink);border-radius:8px;background:var(--paper);padding:6px 11px;box-shadow:0 3px 0 var(--ink);flex:none;min-width:48px;text-align:center}
+.hk span{font-size:16px}
+@media(max-width:800px){.hk-grid{grid-template-columns:1fr}}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--paper);padding:54px 0 40px}
+.sponsors{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;font-family:var(--mono);font-size:14px;letter-spacing:.14em;color:#B9BCCB;padding-bottom:30px;border-bottom:1.5px solid #3A4166;margin-bottom:28px}
+.sponsors b{color:var(--gold)}
+.foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot-grid .mono{font-size:14px;color:#B9BCCB}
+#toTop{font-family:var(--mono);font-size:14px;border:2px solid var(--paper);background:transparent;color:var(--paper);border-radius:10px;padding:10px 16px;transition:.15s}
+#toTop:hover{background:var(--accent);border-color:var(--accent)}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);z-index:200;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:14px;border:2px solid var(--gold);border-radius:12px;padding:13px 22px;transition:transform .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="index.html" aria-label="ГРАФ ДИЗАЙН — на главную">
+      <svg viewBox="0 0 60 52" aria-hidden="true"><rect x="4" y="10" width="52" height="30" rx="9" fill="#262B36"/><rect x="9" y="15" width="42" height="20" rx="6" fill="#E8E6E1"/><circle cx="22" cy="25" r="4" fill="#141B38"/><circle cx="38" cy="25" r="4" fill="#141B38"/><path d="M25 30q5 4 10 0" stroke="#141B38" stroke-width="2.4" fill="none" stroke-linecap="round"/><line x1="12" y1="10" x2="6" y2="2" stroke="#E3C05A" stroke-width="3"/><line x1="48" y1="10" x2="54" y2="2" stroke="#E3C05A" stroke-width="3"/></svg>
+      ГРАФ&nbsp;ДИЗАЙН
+    </a>
+    <a class="nav-back" href="index.html">← НА ГЛАВНУЮ</a>
+    <button id="sndBtn" aria-pressed="true" title="Звук интерфейса"><span class="dot"></span><span id="sndLabel">ЗВУК ВКЛ</span></button>
+  </div>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="wrap">
+    <div class="intro-video" id="introVideoWrap">
+      <video id="introVideo" src="Указка.webm" autoplay loop muted playsinline preload="auto" aria-label="Роби ловит иконку Illustrator по векторной кривой"></video>
+      <div class="video-fallback" id="introVideoFallback" hidden>ИЛЛЮСТРАТОР_БРОСОК.WEBM — положи файл рядом со страницей</div>
+    </div>
+    <div class="ps-intro rv">
+      
+      <h1>Правила и хоткеи<br><em>Illustrator</em></h1>
+      <p class="lede">Это рабочая страница векторного редактора. Здесь два раскрывающихся блока: правила ведения файла — как строить чистые кривые и масштабируемый макет, и горячие клавиши — чтобы руки работали быстрее головы. Отдельная группа правил посвящена производительности и размеру файла: она написана под не самые мощные ПК колледжа, чтобы Illustrator не тормозил на тяжёлых путях и эффектах.</p>
+      <div class="intro-stats">
+        <span class="stat s-rule">18 ПРАВИЛ</span>
+        <span class="stat s-key">19 ХОТКЕЕВ</span>
+        <span class="stat s-perf">СЛАБЫЕ ПК · ОК</span>
+      </div>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ACCORDIONS -->
+<section id="blocks">
+  <div class="wrap">
+    <div class="acc rv" id="accRules">
+      <button class="acc-head" aria-expanded="false" aria-controls="panelRules">
+        <span class="acc-num">01</span>
+        <span class="acc-t"><h2>Правила работы</h2><p>чистые кривые и лёгкий файл на слабом ПК</p></span>
+        <span class="acc-count">18</span>
+        <span class="acc-chev"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" stroke="#141B38" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="acc-panel" id="panelRules"><div><div class="acc-body" id="rulesBody"></div></div></div>
+    </div>
+    <div class="acc rv" id="accKeys">
+      <button class="acc-head" aria-expanded="false" aria-controls="panelKeys">
+        <span class="acc-num">02</span>
+        <span class="acc-t"><h2>Горячие клавиши</h2><p>скорость без мыши</p></span>
+        <span class="acc-count">19</span>
+        <span class="acc-chev"><svg width="18" height="18" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" stroke="#141B38" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="acc-panel" id="panelKeys"><div><div class="acc-body">
+        <div class="hk-tools">
+          <input id="hkSearch" type="search" placeholder="ПОИСК: клавиша или действие…" aria-label="Поиск по хоткеям">
+          <span id="hkCount"></span>
+          <button class="copybtn" id="hkCopy">КОПИРОВАТЬ</button>
+        </div>
+        <div class="hk-grid" id="hkGrid"></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sponsors"><b>Губернский колледж стремится создать лучшую среду для роста и развития студентов</b></div>
+    <div class="foot-grid">
+     
+      <button id="toTop">НАВЕРХ ↑</button>
+    </div>
+  </div>
+</footer>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* SOUND */
+let AC=null,master=null,soundOn=true;
+function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.5;master.connect(AC.destination);}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC;}
+function tone(f,d,type,g,slide){if(!soundOn)return;const ac=audio();if(!ac)return;const o=ac.createOscillator(),v=ac.createGain();o.type=type||'square';o.frequency.value=f;if(slide)o.frequency.exponentialRampToValueAtTime(slide,ac.currentTime+d);v.gain.value=g||.12;v.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.connect(v);v.connect(master);o.start();o.stop(ac.currentTime+d+.02);}
+const sfx={click:()=>tone(660,.07,'square',.08),hover:()=>tone(880,.04,'sine',.04),open:()=>{tone(520,.08,'triangle',.1);setTimeout(()=>tone(780,.1,'triangle',.1),70);},close:()=>tone(420,.09,'triangle',.09,300),good:()=>{tone(720,.08,'square',.09);setTimeout(()=>tone(1080,.12,'square',.09),80);}};
+$('#sndBtn').addEventListener('click',()=>{soundOn=!soundOn;$('#sndBtn').setAttribute('aria-pressed',String(soundOn));$('#sndLabel').textContent=soundOn?'ЗВУК ВКЛ':'ЗВУК ВЫКЛ';if(soundOn)sfx.click();});
+addEventListener('pointerdown',()=>audio(),{once:true});
+addEventListener('keydown',()=>audio(),{once:true});
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+
+/* INTRO VIDEO */
+const introVideo=$('#introVideo');
+if(introVideo){
+  introVideo.addEventListener('error',()=>{introVideo.hidden=true;$('#introVideoFallback').hidden=false;});
+  if(reduced){introVideo.removeAttribute('autoplay');introVideo.pause();}
+}
+
+/* RULES: base + performance (weak PCs) */
+const BASE=[
+ ['Вектор прежде растра','Строй формы и кривые, а не пиксели: вектор масштабируется без потерь — от иконки до баннера.'],
+ ['Меньше опорных точек — чище кривая','Ставь точки в экстремумах поворота; лишние точки делают путь рваным и тяжёлым.'],
+ ['Замкнутые контуры','Закрывай пути (Ctrl+J), чтобы заливка и обводка вели себя предсказуемо; открытый путь — источник сюрпризов.'],
+ ['Обводка и заливка отдельно','Следи за порядком в Appearance: stroke и fill — разные сущности, не путай их при правках.'],
+ ['Группы и слои по смыслу','Группируйrelated-элементы (Ctrl+G) и давай слоям понятные имена: «логотип», «текст», «фон».'],
+ ['Shape Builder и Pathfinder','Собирай сложные формы из простых булевыми операциями, а не рисуй вручную то, что можно собрать.'],
+ ['Символы для повторов','Повторяющиеся элементы делай символами: правка одного обновляет все экземпляры сразу.'],
+ ['Глобальные свотчи','Задавай глобальные цвета: смена палитры перекрашивает весь макет, а не каждый объект вручную.'],
+ ['Единицы и артборды под вывод','Задавай единицы (мм / px) и размер артборда до работы; несколько артбордов — для вариантов макета.'],
+ ['Мастер и экспорт отдельно','AI — рабочий мастер; SVG для веба и иконок, PDF для печати, PNG для растрового превью. Не перезаписывай мастер экспортом.']
+];
+const PERF=[
+ ['Упрощай тяжёлые пути','Object → Path → Simplify уменьшает число опорных точек: меньше точек — быстрее отрисовка и легче файл на слабом ПК.'],
+ ['Текст в кривые — только в копии','Держи редактируемый текст в мастере; outline переводи в экспортной копии для печати, иначе файл раздувается и правки умирают.'],
+ ['Дозируй растровые эффекты','Drop Shadow, Blur, 3D — тяжёлые. На слабом ПК снизь разрешение эффектов (Effect → Document Raster Effects Settings) до 72–150 ppi.'],
+ ['Связанные изображения, не встроенные','Подключай растры как linked-файлы вместо embed: мастер легче, RAM меньше, замена картинки без перекомпоновки.'],
+ ['Скрывай и блокируй лишнее','Прячь слои и группы, с которыми не работаешь: меньше отрисовки — быстрее зум и панорама на слабой машине.'],
+ ['Outline-режим для проверки','Ctrl+Y показывает голые пути без заливок и эффектов: так находишь лишние точки и мусор, не нагружая видеоподсистему.'],
+ ['Артборды в размер вывода','Не раздувай холст «про запас»: каждый лишний мегапиксель и каждый пустой артборд едят память и тормозят экспорт.'],
+ ['Чисти неиспользуемое','Удаляй пустые слои, неиспользуемые свотчи, символы и кисти из панелей: файл легче, открывается быстрее, дедлайн ближе.']
+];
+function ruleRow(r,i,perf){
+  return '<div class="rule'+(perf?' perf':'')+'"><span class="rule-n">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+r[0]+(perf?'<span class="rule-badge">СЛАБЫЙ ПК</span>':'')+'</h3><p>'+r[1]+'</p></div></div>';
+}
+$('#rulesBody').innerHTML =
+  '<div class="rule-group">ОСНОВА РАБОТЫ</div>' +
+  BASE.map((r,i)=>ruleRow(r,i,false)).join('') +
+  '<div class="rule-group perf">ПРОИЗВОДИТЕЛЬНОСТЬ И РАЗМЕР ФАЙЛА · СЛАБЫЕ ПК</div>' +
+  PERF.map((r,i)=>ruleRow(r,BASE.length+i,true)).join('');
+
+/* HOTKEYS */
+const KEYS=[['V','Выделение'],['A','Прямое выделение'],['P','Перо'],['T','Текст'],['M','Прямоугольник'],['L','Эллипс'],['B','Кисть'],['N','Карандаш'],['E','Свободное трансформирование'],['I','Пипетка'],['G','Градиент'],['Shift+M','Shape Builder'],['Ctrl+G','Сгруппировать'],['Ctrl+Shift+G','Разгруппировать'],['Ctrl+2','Заблокировать'],['Ctrl+Alt+2','Разблокировать всё'],['Ctrl+Y','Контурный просмотр'],['Ctrl+;','Направляющие'],['Ctrl+J','Соединить пути']];
+const hkGrid=$('#hkGrid');
+hkGrid.innerHTML=KEYS.map(k=>'<div class="hk" data-s="'+(k[0]+' '+k[1]).toLowerCase()+'"><span class="key">'+k[0]+'</span><span>'+k[1]+'</span></div>').join('');
+const hkSearch=$('#hkSearch'),hkCount=$('#hkCount');
+function filterHk(){const q=hkSearch.value.trim().toLowerCase();let n=0;$$('.hk').forEach(r=>{const hit=!q||r.dataset.s.includes(q);r.classList.toggle('hide',!hit);if(hit)n++;});hkCount.textContent=q?('НАЙДЕНО: '+n):('ВСЕГО: '+n);}
+hkSearch.addEventListener('input',filterHk);filterHk();
+$('#hkCopy').addEventListener('click',()=>{const txt='Illustrator — хоткеи\n'+KEYS.map(k=>k[0]+' — '+k[1]).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{toast('Хоткеи скопированы');sfx.good();}).catch(()=>toast('Не удалось скопировать'));});
+
+/* ACCORDIONS */
+$$('.acc').forEach(acc=>{
+  const head=acc.querySelector('.acc-head');
+  head.addEventListener('click',()=>{
+    const open=acc.classList.toggle('open');
+    head.setAttribute('aria-expanded',String(open));
+    open?sfx.open():sfx.close();
+  });
+});
+
+/* REVEAL / TOP */
+const rev=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rev.unobserve(en.target);}}),{threshold:.1});
+$$('.rv').forEach(el=>rev.observe(el));
+$('#toTop').addEventListener('click',()=>{scrollTo({top:0,behavior:reduced?'auto':'smooth'});sfx.click();});
+$$('a[href$=".html"]').forEach(a=>a.addEventListener('click',()=>sfx.click()));
+})();
+</script>
+</body>
+</html>

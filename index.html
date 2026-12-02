@@ -165,7 +165,6 @@ nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:100;
 .chip:active{transform:translateY(1px);box-shadow:0 1px 0 var(--ink);}
 .chip .sw{width:16px;height:16px;border-radius:5px;border:2px solid var(--ink);}
 .chip.on{background:var(--ink);color:var(--paper);}
-/* кнопки-переходы: Правила ведёт на страницу правил выбранной программы; Уроки/Файлы = скоро */
 .prog-nav{margin-top:16px;position:relative;z-index:3;}
 a.chip{text-decoration:none;color:var(--ink);}
 .chip.soon{opacity:.8;}
@@ -319,8 +318,8 @@ const PROG={
  bl:{mono:'Bl',name:'Blender',color:'#FFB43A'}
 };
 const ORDER=['ps','ai','id','bl'];
-/* страницы правил по программам: Ps = index_01, Ai = index_02; остальные пока не свёрстаны */
-const RULES={ps:'index_01.html', ai:'index_02.html'};
+/* страницы правил по программам: Ps = index_01, Ai = index_02, Id = index_03, Bl = index_04 */
+const RULES={ps:'index_01.html', ai:'index_02.html', id:'index_03.html', bl:'index_04.html'};
 let current='ps';
 
 const robiImg=$('#robiImg'), robiMissing=$('#robiMissing');
@@ -370,7 +369,7 @@ selectProgram('ps');
 /* клик по «Правила»: если страницы ещё нет — живой отклик вместо перехода */
 rulesLink.addEventListener('mouseenter',()=>sfx.hover());
 rulesLink.addEventListener('click',e=>{
-  if(rulesLink.classList.contains('soon')){ e.preventDefault(); sfx.soon(); toast('Правила для '+PROG[current].name+' скоро — сейчас доступны Photoshop и Illustrator'); }
+  if(rulesLink.classList.contains('soon')){ e.preventDefault(); sfx.soon(); toast('Правила для '+PROG[current].name+' скоро — страница ещё в работе'); }
   else sfx.click();
 });
 $$('.prog-nav .chip.soon').forEach(b=>{
